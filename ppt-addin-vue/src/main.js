@@ -75,7 +75,7 @@ async function enginePolly(text, {voice, samplerate}) {
   } catch (error) {
     if (error.response) {
       if (error.response.status === 401) {
-        store.commit('setAuthorized', false);
+        store.commit('setAuthorized', 'unauthorized');
         error.message = "ログインしてください。";
       } else if (error.response.status === 400) {
         const error_code = new TextDecoder().decode(new Uint8Array(error.response.data));
@@ -87,7 +87,7 @@ async function enginePolly(text, {voice, samplerate}) {
             error.message = "文字列が長すぎます。";
             break;
           default:
-            error.message = `システムエラーが発生しました(${error_code})`;
+            error.message = `システムエラーが発生しました(${error_code || 'HTTP Status: 400'})`;
             break;
         }
       } else if (error.response.status === 503) {

@@ -50,8 +50,13 @@ router.post("/", cors(), async function (req, res, next) {
     req.locals.mp3size = data.AudioStream.length;
     res.send(data.AudioStream);
   } catch (error) {
-    error.statusCode = error.$metadata.httpStatusCode;
-    error.code = error.name;
+    // AWS のエラーは $metadata にステータスがある。利用上限のエラーは access.validate() が設定した値を使う
+    if (error.$metadata) {
+      error.statusCode = error.$metadata.httpStatusCode;
+      error.code = error.name;
+    }
+    error.statusCode ??= 502;
+    error.code ??= error.name;
     next(error);
   }
 });

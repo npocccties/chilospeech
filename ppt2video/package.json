@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "private": false,
   "main": "bin/ppt2video.js",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "watch": "webpack --watch",
     "start": "webpack serve",

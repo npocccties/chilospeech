@@ -27,6 +27,11 @@ async function anonymize(user_id) {
 router.post('/', async function(req, res, next) {
   const {user_id, password} = req.body ?? {};
   if (password === cPassword) {
+    if (typeof user_id !== 'string') {
+      req.locals = {message: 'user_id not found'};
+      res.status(400).send('bad request');
+      return;
+    }
     const id = nanoid();
     const token = jwt.sign({
       iss: issuer,

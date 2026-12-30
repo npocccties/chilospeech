@@ -25,7 +25,7 @@ async function anonymize(user_id) {
 }
 
 router.post('/', async function(req, res, next) {
-  const {user_id, password} = req.body;
+  const {user_id, password} = req.body ?? {};
   if (password === cPassword) {
     const id = nanoid();
     const token = jwt.sign({
@@ -73,7 +73,7 @@ function check(req, res, next) {
 
 function auth(req, res, next) {
   const result = config.authorization?'authorized':'noauthorize';
-  if (req.body.Text) {
+  if (req.body?.Text) {
     next();
     return;
   } else {

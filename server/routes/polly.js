@@ -37,7 +37,7 @@ async function SynthesizeSpeech(input) {
 }
 
 // allow CORS with all pre-flight request and POST /polly request
-router.options("*", cors());
+router.options("/{*path}", cors());
 
 router.post("/", cors(), async function (req, res, next) {
   try {

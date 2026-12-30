@@ -6,7 +6,7 @@ import { bearer, check } from './login.js';
 router.use(bearer, check);
 
 // allow CORS with all pre-flight request and POST /log request
-router.options("*", cors());
+router.options("/{*path}", cors());
 
 router.post("/", cors(), async function (req, res, next) {
   try {
@@ -18,7 +18,7 @@ router.post("/", cors(), async function (req, res, next) {
       numtopics = 0,
       duration = 0,
       message = '-',
-    } = req.body;
+    } = req.body ?? {};
     const log = [type];
     req.locals.log = log;
     switch(type) {

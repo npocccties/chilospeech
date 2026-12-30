@@ -11,18 +11,18 @@ jobs:
     outputs:
       files: '${{ steps.findpptx.outputs.result }}'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: tj-actions/changed-files@v45
+      - uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         id: file_changes
         with:
           json: 'true'
           escape_json: 'false'
 
       - name: find pptx files
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         id: findpptx
         env:
           MODIFIED: '${{ steps.file_changes.outputs.modified_files }}'
@@ -58,11 +58,11 @@ jobs:
     needs: changes
     if: needs.changes.outputs.files != '[]'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: download binaries
         env:
@@ -79,7 +79,7 @@ jobs:
           ln -s $(basename ${LIBOPENH264} .bz2) libopenh264.so.6
           LD_LIBRARY_PATH=. ./ffmpeg -version
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -91,7 +91,7 @@ jobs:
           (cd ppt2video;npm install)
 
       - name: ppt2video files
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         id: ppt2video
         env:
           FILES: '${{ needs.changes.outputs.files }}'
@@ -113,7 +113,7 @@ jobs:
             return require('path').parse(files[0]).name;
           result-encoding: string
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.ppt2video.outputs.result }}
           path: output

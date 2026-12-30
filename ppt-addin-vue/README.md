@@ -26,7 +26,7 @@ Vercel にデプロイして使う場合、この ppt-addin-vue と server の 2
   - `New Project` でこのリポジトリを `Import` する
   - `Import Project` で `ppt-addin-vue` ディレクトリを選択する
   - `PROJECT NAME` は `polly-addon-test` など自由に設定
-  - `FRAMEWORK PRESET` = Vue.js (自動認識される)
+  - `FRAMEWORK PRESET` = Vite (自動認識される)
   - `ROOT DIRECTORY` = ppt-addin-vue (先ほど選んだもの)
   - `Environment Variables` に次を設定
     - `POLLY_SERVER` に server をデプロイしたサイト (`https://polly-server-test.vercel.app` など) を設定
@@ -68,10 +68,11 @@ __Compiles and minifies for production__
 npm run build
 ```
 
-__Lints and fixes files__
+Web アプリと同じサーバの `/addin/` に置く場合は、次のように指定します。設定ファイルの変更は不要です。
+
 ```
-npm run lint
+npm run build -- --base=/addin/ --outDir=../server/dist/addin --emptyOutDir
 ```
 
 __Customize configuration__
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [Vite の設定](https://vite.dev/config/).

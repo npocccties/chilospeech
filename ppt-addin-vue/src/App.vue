@@ -7,7 +7,7 @@
         </div>
         <el-row class="padding">
           <span class="heading">話者</span><br>
-          <div class="center">
+          <div class="center" style="width: 234px;">
             <el-select v-model="voice" style="width: 95%;padding: 8px;">
               <el-option
                 v-for="voice in optionVoice"

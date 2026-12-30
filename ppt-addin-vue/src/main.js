@@ -4,7 +4,7 @@ import { createApp } from 'vue'
 import Vuex from 'vuex'
 import App from './App.vue'
 import ElementUI from 'element-plus'
-import locale from 'element-plus/lib/locale/lang/ja'
+import locale from 'element-plus/es/locale/lang/ja'
 import 'element-plus/theme-chalk/index.css'
 import {pollyUrl, dialogStartUrl} from './config.js'
 

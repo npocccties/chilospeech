@@ -86,12 +86,13 @@ function auth(req, res, next) {
   }
 }
 
-import bearerToken from 'express-bearer-token';
-const bearer = bearerToken({
-  cookie: {
-    key: 'session_cookie'
-  }
-});
+// トークンを取り出す
+// アドインとログインが同じドメインにあると，ヘッダーと Cookie の両方で届くため，ヘッダーを優先する
+function bearer(req, res, next) {
+  const [scheme, token] = (req.headers.authorization ?? '').split(' ');
+  req.token = scheme === 'Bearer' && token ? token : req.cookies?.session_cookie;
+  next();
+}
 
 export {
   router,

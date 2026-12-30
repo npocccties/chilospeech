@@ -35,9 +35,9 @@ const logStream = createStream('log.txt',{
   teeToStdout: config.teeToStdout,
 });
 
-// 文字列や数値でない値が送られても、ログの出力で例外にならないようにする
+// 文字列や数値でない値は、文字列への変換で例外になることがあるため、中身を出力しない
 function toLogText(value) {
-  return typeof value === 'object' ? JSON.stringify(value) : value;
+  return typeof value === 'object' && value !== null ? '(object)' : value;
 }
 
 morgan.token('info', (req, res) => {

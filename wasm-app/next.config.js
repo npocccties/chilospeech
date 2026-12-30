@@ -5,10 +5,6 @@ const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
 const commonConfig = {
   reactStrictMode: true,
   basePath: "/app",
-  webpack(config) {
-    config.experiments = { ...config.experiments, topLevelAwait: false }
-    return config
-  },
 }
 
 const devConfig = {

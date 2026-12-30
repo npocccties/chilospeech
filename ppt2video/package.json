@@ -13,23 +13,23 @@
     "ppt2video": "bin/ppt2video.js"
   },
   "dependencies": {
-    "@aws-sdk/client-polly": "^3.777.0",
-    "@ffmpeg/core": "^0.12.10",
-    "@ffmpeg/ffmpeg": "^0.12.15",
-    "axios": "^1.8.4",
+    "@aws-sdk/client-polly": "^3.1199.0",
+    "@ffmpeg/core": "^0.13.0",
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "axios": "^1.23.0",
     "buffer": "^6.0.3",
-    "execa": "^9.5.2",
-    "jsdom": "^26.0.0",
-    "jszip": "^3.10.1",
+    "execa": "^9.6.1",
+    "jsdom": "^31.3.0",
+    "jszip": "^3.10.2",
     "log4js": "^6.9.1",
     "minimist": "^1.2.8",
-    "music-metadata": "^11.0.2",
+    "music-metadata": "^13.11.0",
     "path-browserify": "^1.0.1",
     "speechmarkdown-js": "https://github.com/npocccties/speechmarkdown-js#ties-with-dist",
     "stream": "^0.0.3",
     "timers": "^0.1.1",
     "xml2js": "^0.6.2",
-    "xpath": "^0.0.34"
+    "xpath": "^0.1.0"
   },
   "repository": {
     "type": "git",
@@ -40,9 +40,9 @@
   },
   "devDependencies": {
     "shebang-loader": "0.0.1",
-    "webpack": "^5.98.0",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.1"
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
   },
   "imports": {
     "#target/*": "./src/*"

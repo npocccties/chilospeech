@@ -123,6 +123,7 @@ function processMessage(arg) {
   } else {
     token = arg.message;
     store.commit('setAuthorized', 'authorized');
+    store.commit('setMessage', '');
     saveToken(token);
   }
 }

@@ -30,6 +30,7 @@ export default defineConfig(({ command, isPreview }) => ({
     // PowerPoint が画面の表示に使うブラウザの版は環境によって違うため、古めの構文に変換する
     // 変換するのは構文だけで、ブラウザにない機能（API）は補わない
     target: 'es2020',
+    sourcemap: true,
     chunkSizeWarningLimit: 2000,
   },
 }));

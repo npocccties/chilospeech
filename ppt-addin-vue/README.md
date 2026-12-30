@@ -29,7 +29,7 @@ Vercel にデプロイして使う場合、この ppt-addin-vue と server の 2
   - `FRAMEWORK PRESET` = Vite (自動認識される)
   - `ROOT DIRECTORY` = ppt-addin-vue (先ほど選んだもの)
 - デプロイされたら `Settings` - `Domains` で `polly-addon-test.vercel.app` となっていることを確認。別のものに変更したければ変更する
-- 先ほどデプロイした先のドメインをアドオンフレームに読み込むようにするため `manifest.xml` の中の `http://localhost:3000/` を全て `http://polly-addon-test/` のように一括置き換えして `manifest-vercel.xml` のように別ファイルで保存する
+- 先ほどデプロイした先のドメインをアドオンフレームに読み込むようにするため `manifest.xml` の中の `https://localhost:3000/` を全て `https://polly-addon-test.vercel.app/` のように一括置き換えして `manifest-vercel.xml` のように別ファイルで保存する
 - 新しく作った manifest をオフィスに読み込む (手順はローカル開発時と同じ)
 
 ### (2) Local Development
@@ -78,7 +78,9 @@ npm run build -- --base=/addin/ --outDir=../server/dist/addin --emptyOutDir
 
 - `src/config.js` の `remoteServer`：アドインを置くサーバの URL（末尾の `/` は付けない）
 - manifest の URL：`/addin/` を含む URL
-- ログイン後の戻り先：`/addin/finished.html`
+- ログイン後の戻り先：ログイン用サーバの `POLLY_DIALOG_FINISHED_URL` を、`/addin/finished.html` の URL にする
+
+以前の `vue.config.js` は使われません。`vue.config.js` を書き換えて配置していた場合は、上のコマンドに置き換えてください。
 
 __Customize configuration__
 See [Vite の設定](https://vite.dev/config/).

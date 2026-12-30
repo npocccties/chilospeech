@@ -20,7 +20,7 @@ Vercelにデプロイした場合と，localhost で動作する開発用サー�
 
 Vercel にデプロイして使う場合、この ppt-addin-vue と server の 2 つのデプロイをペアで利用することに注意して、次の手順でデプロイしてください。
 
-- `app-addin-vue/src/main.js` の `const server = 'https://polly-server-one.vercel.app'` で設定している URL を `server` をデプロイした先のサイトとする
+- `ppt-addin-vue/src/config.js` の `const remoteServer = "https://polly-server-one.vercel.app"` で設定している URL を `server` をデプロイした先のサイトとする
   - 変更するときはローカルだけで無く github に push が必要です。vercel の環境変数で上書きできるようにすると便利だろうが今のところそれは未対応
 - Vercel デプロイのセットアップ
   - `New Project` でこのリポジトリを `Import` する
@@ -28,8 +28,6 @@ Vercel にデプロイして使う場合、この ppt-addin-vue と server の 2
   - `PROJECT NAME` は `polly-addon-test` など自由に設定
   - `FRAMEWORK PRESET` = Vite (自動認識される)
   - `ROOT DIRECTORY` = ppt-addin-vue (先ほど選んだもの)
-  - `Environment Variables` に次を設定
-    - `POLLY_SERVER` に server をデプロイしたサイト (`https://polly-server-test.vercel.app` など) を設定
 - デプロイされたら `Settings` - `Domains` で `polly-addon-test.vercel.app` となっていることを確認。別のものに変更したければ変更する
 - 先ほどデプロイした先のドメインをアドオンフレームに読み込むようにするため `manifest.xml` の中の `http://localhost:3000/` を全て `http://polly-addon-test/` のように一括置き換えして `manifest-vercel.xml` のように別ファイルで保存する
 - 新しく作った manifest をオフィスに読み込む (手順はローカル開発時と同じ)
@@ -46,6 +44,8 @@ https://docs.microsoft.com/ja-jp/office/dev/add-ins/quickstarts/excel-quickstart
 - keys/localhost.key
 - keys/localhost.crt
 - keys/ca.crt
+
+Node.js は 22.12 以上が必要です。
 
 __Project setup__
 ```
@@ -68,11 +68,17 @@ __Compiles and minifies for production__
 npm run build
 ```
 
-Web アプリと同じサーバの `/addin/` に置く場合は、次のように指定します。設定ファイルの変更は不要です。
+Web アプリと同じサーバの `/addin/` に置く場合は、次のように指定します。`vite.config.mjs` の変更は不要です。
 
 ```
 npm run build -- --base=/addin/ --outDir=../server/dist/addin --emptyOutDir
 ```
+
+あわせて、次の設定を配置先に合わせて変更してください。
+
+- `src/config.js` の `remoteServer`：アドインを置くサーバの URL（末尾の `/` は付けない）
+- manifest の URL：`/addin/` を含む URL
+- ログイン後の戻り先：`/addin/finished.html`
 
 __Customize configuration__
 See [Vite の設定](https://vite.dev/config/).

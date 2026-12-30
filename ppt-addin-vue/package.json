@@ -2,6 +2,9 @@
   "name": "chilo-tts-add-in",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "serve": "vite",
     "build": "vite build"

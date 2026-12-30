@@ -19,7 +19,10 @@ const app = express();
 function pollyErrorHandler (err, req, res, next) {
   try {
     res.setHeader('content-type', "text/plain");
-    res.status(err.statusCode ?? err.status ?? 500).send(err.code);
+    const status = err.statusCode ?? err.status;
+    // 想定していないエラーは、原因をサーバのログに残す
+    if (!status) console.error(err);
+    res.status(status ?? 500).send(err.code);
   } catch(err) {
     next(err);
   }
@@ -31,6 +34,11 @@ const logStream = createStream('log.txt',{
   immutable: true,
   teeToStdout: config.teeToStdout,
 });
+
+// 文字列や数値でない値が送られても、ログの出力で例外にならないようにする
+function toLogText(value) {
+  return typeof value === 'object' ? JSON.stringify(value) : value;
+}
 
 morgan.token('info', (req, res) => {
   if (!req.locals) return "- -";
@@ -44,7 +52,7 @@ morgan.token('info', (req, res) => {
   if (user_id) return `${id} ${user_id}`;
 
   // POST /log
-  if (log) return `${id} ` + log.join(' ');
+  if (log) return `${id} ` + log.map(toLogText).join(' ');
 
   // POST /app/polly
   if (!len) len = 0;
